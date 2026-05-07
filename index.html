@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>عيادة سما الأسنان | حجز موعد احترافي</title>
+    <!-- Google Fonts + Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Animate.css (للانيميشن الاحترافية) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(145deg, #f6f9fc 0%, #eef2f5 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1.5rem;
+            position: relative;
+            direction: rtl;
+        }
+
+        /* خلفية متحركة راقية */
+        .bg-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bg-shapes .shape {
+            position: absolute;
+            background: rgba(210, 230, 250, 0.3);
+            border-radius: 60% 40% 70% 30%;
+            filter: blur(70px);
+            animation: floatShape 18s infinite ease-in-out;
+        }
+
+        .shape-1 {
+            width: 400px;
+            height: 400px;
+            top: -150px;
+            left: -100px;
+            background: radial-gradient(circle, #a0d2ff, #c0e0ff);
+            animation-duration: 22s;
+        }
+
+        .shape-2 {
+            width: 550px;
+            height: 550px;
+            bottom: -200px;
+            right: -100px;
+            background: radial-gradient(circle, #b8e1fc, #d4f0ff);
+            animation-duration: 26s;
+            animation-delay: 2s;
+        }
+
+        .shape-3 {
+            width: 300px;
+            height: 300px;
+            top: 40%;
+            left: 30%;
+            background: #cce7ff70;
+            animation-duration: 19s;
+            animation-delay: 1s;
+        }
+
+        @keyframes floatShape {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(30px, 40px) rotate(8deg); }
+            100% { transform: translate(-20px, -20px) rotate(-5deg); }
+        }
+
+        /* الحاوية الرئيسية */
+        .container {
+            max-width: 580px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(2px);
+            border-radius: 56px;
+            box-shadow: 0 35px 68px rgba(0, 20, 40, 0.15), 0 8px 18px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            position: relative;
+            z-index: 10;
+            transition: transform 0.4s ease;
+            animation: fadeInUp 0.9s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* رأس العيادة */
+        .clinic-header {
+            background: linear-gradient(135deg, #1A4D8C, #0D2F54);
+            padding: 2rem 2rem 1.8rem;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .clinic-header::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 0;
+            width: 100%;
+            height: 40px;
+            background: inherit;
+            border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+            transform: scaleX(1.05);
+            opacity: 0.2;
+        }
+
+        .tooth-icon {
+            font-size: 3.2rem;
+            margin-bottom: 0.8rem;
+            animation: pulseIcon 2.2s infinite;
+        }
+
+        @keyframes pulseIcon {
+            0% { transform: scale(1); text-shadow: 0 0 0 rgba(255,255,240,0);}
+            50% { transform: scale(1.07); text-shadow: 0 0 12px rgba(255,245,200,0.8);}
+            100% { transform: scale(1);}
+        }
+
+        .clinic-header h1 {
+            font-weight: 800;
+            font-size: 1.9rem;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.4rem;
+        }
+
+        .clinic-header p {
+            font-weight: 400;
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        /* محتوى الحجز */
+        .booking-form {
+            padding: 2.2rem 2rem 2.5rem;
+        }
+
+        .input-group {
+            margin-bottom: 1.8rem;
+            position: relative;
+            animation: slideFade 0.5s ease backwards;
+            animation-delay: calc(0.1s * var(--i, 1));
+        }
+
+        @keyframes slideFade {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .input-group label {
+            display: block;
+            font-weight: 600;
+            color: #1e2f3e;
+            margin-bottom: 0.6rem;
+            font-size: 0.95rem;
+            letter-spacing: -0.2px;
+        }
+
+        .input-group label i {
+            margin-left: 8px;
+            color: #1A4D8C;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 34px;
+            font-size: 1rem;
+            font-family: 'Cairo', sans-serif;
+            transition: all 0.3s ease;
+            background: #ffffff;
+            outline: none;
+            color: #1a2c3e;
+        }
+
+        .input-field:focus {
+            border-color: #1A4D8C;
+            box-shadow: 0 0 0 4px rgba(26, 77, 140, 0.2);
+            transform: scale(1.01);
+        }
+
+        /* حقل الهاتف المركب (رمز الدولة + رقم) */
+        .phone-wrapper {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .country-selector {
+            flex: 1.2;
+            min-width: 140px;
+            position: relative;
+        }
+
+        .country-selector select {
+            width: 100%;
+            padding: 1rem 0.8rem;
+            border-radius: 48px;
+            border: 1.5px solid #e2e8f0;
+            background: white;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            appearance: none;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%231A4D8C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>');
+            background-repeat: no-repeat;
+            background-position: left 1rem center;
+            background-size: 1rem;
+        }
+
+        .phone-number-input {
+            flex: 2.5;
+        }
+
+        .phone-number-input input {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            border-radius: 48px;
+            border: 1.5px solid #e2e8f0;
+            font-family: 'Cairo', sans-serif;
+            transition: all 0.3s;
+            direction: ltr;
+            text-align: right;
+        }
+
+        .phone-number-input input:focus {
+            border-color: #1A4D8C;
+            box-shadow: 0 0 0 3px rgba(26,77,140,0.2);
+        }
+
+        /* زر الحجز الاحترافي */
+        .btn-appointment {
+            background: linear-gradient(105deg, #1A4D8C, #0E3A66);
+            border: none;
+            width: 100%;
+            padding: 1.1rem;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 800;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            color: white;
+            margin-top: 1rem;
+            cursor: pointer;
+            transition: all 0.35s ease;
+            box-shadow: 0 12px 20px -10px rgba(26, 77, 140, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-appointment i {
+            font-size: 1.2rem;
+            transition: transform 0.3s;
+        }
+
+        .btn-appointment:hover {
+            background: linear-gradient(105deg, #0F3D6B, #092A4A);
+            transform: translateY(-3px);
+            box-shadow: 0 20px 28px -12px rgba(0, 44, 75, 0.5);
+        }
+
+        .btn-appointment:hover i {
+            transform: translateX(-5px);
+        }
+
+        .btn-appointment:active {
+            transform: scale(0.97);
+        }
+
+        /* حالة التحميل والرسائل */
+        .loading-state, .message-status {
+            text-align: center;
+            margin-top: 1.8rem;
+            font-weight: 500;
+            font-size: 0.9rem;
+            border-radius: 50px;
+            padding: 0.7rem;
+            transition: all 0.2s;
+        }
+
+        .loading-state i {
+            margin-left: 8px;
+            animation: spin 1s infinite linear;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .success-message {
+            background: #e0f2e9;
+            color: #1e6f3f;
+            border-right: 4px solid #2b9e5e;
+        }
+
+        .error-message {
+            background: #ffe8e6;
+            color: #b13e3e;
+            border-right: 4px solid #e55a4b;
+        }
+
+        footer {
+            background: #f9fbfd;
+            padding: 1rem;
+            text-align: center;
+            font-size: 0.75rem;
+            color: #6c86a3;
+            border-top: 1px solid #eef2f8;
+        }
+
+        @media (max-width: 550px) {
+            .booking-form {
+                padding: 1.8rem;
+            }
+            .phone-wrapper {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .country-selector, .phone-number-input {
+                width: 100%;
+            }
+            .clinic-header h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="bg-shapes">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+</div>
+
+<div class="container animate__animated animate__zoomIn animate__fast">
+    <div class="clinic-header">
+        <div class="tooth-icon">
+            <i class="fas fa-tooth"></i>
+        </div>
+        <h1>عيادة <span style="font-weight:300">سما</span> للأسنان</h1>
+        <p>ابتسامة مثالية مع حجز ذكي واحترافي</p>
+    </div>
+    
+    <div class="booking-form">
+        <form id="appointmentForm" novalidate>
+            <div class="input-group" style="--i:1;">
+                <label><i class="fas fa-user-circle"></i> الاسم الأول</label>
+                <input type="text" id="firstName" class="input-field" placeholder="مثال: أحمد" required autocomplete="given-name">
+            </div>
+            
+            <div class="input-group" style="--i:2;">
+                <label><i class="fas fa-user-tag"></i> الاسم الثاني (اسم العائلة)</label>
+                <input type="text" id="lastName" class="input-field" placeholder="مثال: الحسيني" required autocomplete="family-name">
+            </div>
+            
+            <div class="input-group" style="--i:3;">
+                <label><i class="fas fa-phone-alt"></i> رقم الهاتف</label>
+                <div class="phone-wrapper">
+                    <div class="country-selector">
+                        <select id="countryCodeSelect" class="input-field" style="padding-left: 2rem;">
+                            <!-- سيتم تعبئة جميع الدول بواسطة JS -->
+                        </select>
+                    </div>
+                    <div class="phone-number-input">
+                        <input type="tel" id="phoneNumber" class="input-field" placeholder="رقم الهاتف" required autocomplete="tel">
+                    </div>
+                </div>
+            </div>
+            
+            <button type="submit" id="submitBtn" class="btn-appointment">
+                <i class="fas fa-calendar-check"></i> بحث عن موعد
+            </button>
+            
+            <div id="formMessage" class="loading-state" style="display: none;"></div>
+        </form>
+    </div>
+    <footer>
+        <i class="fas fa-shield-alt"></i> بياناتك آمنة | خدمة حجز فورية
+    </footer>
+</div>
+
+<script>
+    // ========================  قائمة جميع دول العالم مع رموز الهاتف + أعلام (unicode او نصي احترافي) ========================
+    // مصدر بيانات الدول: مجموعة شاملة لأشهر الدول + جميع الدول تقريباً (حتى الصغيرة) مع رموز اتصال وأيقونات flag indicator باستخدام unicode flags.
+    // للحصول على مظهر احترافي نستخدم الأعلام القياسية Unicode (emoji flags) ، تعمل على معظم المتصفحات الحديثة.
+    const countriesData = [
+        { name: "أفغانستان", code: "+93", flag: "🇦🇫" }, { name: "ألبانيا", code: "+355", flag: "🇦🇱" }, { name: "الجزائر", code: "+213", flag: "🇩🇿" },
+        { name: "أندورا", code: "+376", flag: "🇦🇩" }, { name: "أنغولا", code: "+244", flag: "🇦🇴" }, { name: "الأرجنتين", code: "+54", flag: "🇦🇷" },
+        { name: "أرمينيا", code: "+374", flag: "🇦🇲" }, { name: "أستراليا", code: "+61", flag: "🇦🇺" }, { name: "النمسا", code: "+43", flag: "🇦🇹" },
+        { name: "أذربيجان", code: "+994", flag: "🇦🇿" }, { name: "البحرين", code: "+973", flag: "🇧🇭" }, { name: "بنغلاديش", code: "+880", flag: "🇧🇩" },
+        { name: "بيلاروسيا", code: "+375", flag: "🇧🇾" }, { name: "بلجيكا", code: "+32", flag: "🇧🇪" }, { name: "بنين", code: "+229", flag: "🇧🇯" },
+        { name: "بوليفيا", code: "+591", flag: "🇧🇴" }, { name: "البوسنة", code: "+387", flag: "🇧🇦" }, { name: "البرازيل", code: "+55", flag: "🇧🇷" },
+        { name: "بروناي", code: "+673", flag: "🇧🇳" }, { name: "بلغاريا", code: "+359", flag: "🇧🇬" }, { name: "بوركينا فاسو", code: "+226", flag: "🇧🇫" },
+        { name: "بوروندي", code: "+257", flag: "🇧🇮" }, { name: "كمبوديا", code: "+855", flag: "🇰🇭" }, { name: "الكاميرون", code: "+237", flag: "🇨🇲" },
+        { name: "كندا", code: "+1", flag: "🇨🇦" }, { name: "الرأس الأخضر", code: "+238", flag: "🇨🇻" }, { name: "تشاد", code: "+235", flag: "🇹🇩" },
+        { name: "تشيلي", code: "+56", flag: "🇨🇱" }, { name: "الصين", code: "+86", flag: "🇨🇳" }, { name: "كولومبيا", code: "+57", flag: "🇨🇴" },
+        { name: "جزر القمر", code: "+269", flag: "🇰🇲" }, { name: "الكونغو", code: "+242", flag: "🇨🇬" }, { name: "كوستاريكا", code: "+506", flag: "🇨🇷" },
+        { name: "كرواتيا", code: "+385", flag: "🇭🇷" }, { name: "كوبا", code: "+53", flag: "🇨🇺" }, { name: "قبرص", code: "+357", flag: "🇨🇾" },
+        { name: "التشيك", code: "+420", flag: "🇨🇿" }, { name: "الدنمارك", code: "+45", flag: "🇩🇰" }, { name: "جيبوتي", code: "+253", flag: "🇩🇯" },
+        { name: "الإكوادور", code: "+593", flag: "🇪🇨" }, { name: "مصر", code: "+20", flag: "🇪🇬" }, { name: "السلفادور", code: "+503", flag: "🇸🇻" },
+        { name: "إريتريا", code: "+291", flag: "🇪🇷" }, { name: "إستونيا", code: "+372", flag: "🇪🇪" }, { name: "إثيوبيا", code: "+251", flag: "🇪🇹" },
+        { name: "فيجي", code: "+679", flag: "🇫🇯" }, { name: "فنلندا", code: "+358", flag: "🇫🇮" }, { name: "فرنسا", code: "+33", flag: "🇫🇷" },
+        { name: "الغابون", code: "+241", flag: "🇬🇦" }, { name: "غامبيا", code: "+220", flag: "🇬🇲" }, { name: "جورجيا", code: "+995", flag: "🇬🇪" },
+        { name: "ألمانيا", code: "+49", flag: "🇩🇪" }, { name: "غانا", code: "+233", flag: "🇬🇭" }, { name: "اليونان", code: "+30", flag: "🇬🇷" },
+        { name: "غواتيمالا", code: "+502", flag: "🇬🇹" }, { name: "غينيا", code: "+224", flag: "🇬🇳" }, { name: "هايتي", code: "+509", flag: "🇭🇹" },
+        { name: "هندوراس", code: "+504", flag: "🇭🇳" }, { name: "المجر", code: "+36", flag: "🇭🇺" }, { name: "آيسلندا", code: "+354", flag: "🇮🇸" },
+        { name: "الهند", code: "+91", flag: "🇮🇳" }, { name: "إندونيسيا", code: "+62", flag: "🇮🇩" }, { name: "إيران", code: "+98", flag: "🇮🇷" },
+        { name: "العراق", code: "+964", flag: "🇮🇶" }, { name: "أيرلندا", code: "+353", flag: "🇮🇪" }, { name: "إسرائيل", code: "+972", flag: "🇮🇱" },
+        { name: "إيطاليا", code: "+39", flag: "🇮🇹" }, { name: "جامايكا", code: "+1", flag: "🇯🇲" }, { name: "اليابان", code: "+81", flag: "🇯🇵" },
+        { name: "الأردن", code: "+962", flag: "🇯🇴" }, { name: "كازاخستان", code: "+7", flag: "🇰🇿" }, { name: "كينيا", code: "+254", flag: "🇰🇪" },
+        { name: "الكويت", code: "+965", flag: "🇰🇼" }, { name: "لاوس", code: "+856", flag: "🇱🇦" }, { name: "لاتفيا", code: "+371", flag: "🇱🇻" },
+        { name: "لبنان", code: "+961", flag: "🇱🇧" }, { name: "ليبيريا", code: "+231", flag: "🇱🇷" }, { name: "ليبيا", code: "+218", flag: "🇱🇾" },
+        { name: "ليختنشتاين", code: "+423", flag: "🇱🇮" }, { name: "ليتوانيا", code: "+370", flag: "🇱🇹" }, { name: "لوكسمبورغ", code: "+352", flag: "🇱🇺" },
+        { name: "مدغشقر", code: "+261", flag: "🇲🇬" }, { name: "ماليزيا", code: "+60", flag: "🇲🇾" }, { name: "جزر المالديف", code: "+960", flag: "🇲🇻" },
+        { name: "مالي", code: "+223", flag: "🇲🇱" }, { name: "مالطا", code: "+356", flag: "🇲🇹" }, { name: "موريتانيا", code: "+222", flag: "🇲🇷" },
+        { name: "موريشيوس", code: "+230", flag: "🇲🇺" }, { name: "المكسيك", code: "+52", flag: "🇲🇽" }, { name: "موناكو", code: "+377", flag: "🇲🇨" },
+        { name: "منغوليا", code: "+976", flag: "🇲🇳" }, { name: "الجبل الأسود", code: "+382", flag: "🇲🇪" }, { name: "المغرب", code: "+212", flag: "🇲🇦" },
+        { name: "موزمبيق", code: "+258", flag: "🇲🇿" }, { name: "ميانمار", code: "+95", flag: "🇲🇲" }, { name: "ناميبيا", code: "+264", flag: "🇳🇦" },
+        { name: "نيبال", code: "+977", flag: "🇳🇵" }, { name: "هولندا", code: "+31", flag: "🇳🇱" }, { name: "نيوزيلندا", code: "+64", flag: "🇳🇿" },
+        { name: "نيجيريا", code: "+234", flag: "🇳🇬" }, { name: "كوريا الشمالية", code: "+850", flag: "🇰🇵" }, { name: "النرويج", code: "+47", flag: "🇳🇴" },
+        { name: "عمان", code: "+968", flag: "🇴🇲" }, { name: "باكستان", code: "+92", flag: "🇵🇰" }, { name: "فلسطين", code: "+970", flag: "🇵🇸" },
+        { name: "بنما", code: "+507", flag: "🇵🇦" }, { name: "باراغواي", code: "+595", flag: "🇵🇾" }, { name: "بيرو", code: "+51", flag: "🇵🇪" },
+        { name: "الفلبين", code: "+63", flag: "🇵🇭" }, { name: "بولندا", code: "+48", flag: "🇵🇱" }, { name: "البرتغال", code: "+351", flag: "🇵🇹" },
+        { name: "قطر", code: "+974", flag: "🇶🇦" }, { name: "رومانيا", code: "+40", flag: "🇷🇴" }, { name: "روسيا", code: "+7", flag: "🇷🇺" },
+        { name: "رواندا", code: "+250", flag: "🇷🇼" }, { name: "السعودية", code: "+966", flag: "🇸🇦" }, { name: "السنغال", code: "+221", flag: "🇸🇳" },
+        { name: "صربيا", code: "+381", flag: "🇷🇸" }, { name: "سيشل", code: "+248", flag: "🇸🇨" }, { name: "سنغافورة", code: "+65", flag: "🇸🇬" },
+        { name: "سلوفاكيا", code: "+421", flag: "🇸🇰" }, { name: "سلوفينيا", code: "+386", flag: "🇸🇮" }, { name: "الصومال", code: "+252", flag: "🇸🇴" },
+        { name: "جنوب أفريقيا", code: "+27", flag: "🇿🇦" }, { name: "كوريا الجنوبية", code: "+82", flag: "🇰🇷" }, { name: "جنوب السودان", code: "+211", flag: "🇸🇸" },
+        { name: "إسبانيا", code: "+34", flag: "🇪🇸" }, { name: "سريلانكا", code: "+94", flag: "🇱🇰" }, { name: "السودان", code: "+249", flag: "🇸🇩" },
+        { name: "السويد", code: "+46", flag: "🇸🇪" }, { name: "سويسرا", code: "+41", flag: "🇨🇭" }, { name: "سوريا", code: "+963", flag: "🇸🇾" },
+        { name: "تايوان", code: "+886", flag: "🇹🇼" }, { name: "طاجيكستان", code: "+992", flag: "🇹🇯" }, { name: "تنزانيا", code: "+255", flag: "🇹🇿" },
+        { name: "تايلاند", code: "+66", flag: "🇹🇭" }, { name: "تونس", code: "+216", flag: "🇹🇳" }, { name: "تركيا", code: "+90", flag: "🇹🇷" },
+        { name: "تركمانستان", code: "+993", flag: "🇹🇲" }, { name: "أوغندا", code: "+256", flag: "🇺🇬" }, { name: "أوكرانيا", code: "+380", flag: "🇺🇦" },
+        { name: "الإمارات", code: "+971", flag: "🇦🇪" }, { name: "المملكة المتحدة", code: "+44", flag: "🇬🇧" }, { name: "الولايات المتحدة", code: "+1", flag: "🇺🇸" },
+        { name: "أوروغواي", code: "+598", flag: "🇺🇾" }, { name: "أوزبكستان", code: "+998", flag: "🇺🇿" }, { name: "فانواتو", code: "+678", flag: "🇻🇺" },
+        { name: "الفاتيكان", code: "+379", flag: "🇻🇦" }, { name: "فنزويلا", code: "+58", flag: "🇻🇪" }, { name: "فيتنام", code: "+84", flag: "🇻🇳" },
+        { name: "اليمن", code: "+967", flag: "🇾🇪" }, { name: "زامبيا", code: "+260", flag: "🇿🇲" }, { name: "زيمبابوي", code: "+263", flag: "🇿🇼" }
+    ];
+    
+    // ترتيب حسب الاسم
+    countriesData.sort((a,b) => a.name.localeCompare(b.name, 'ar'));
+    
+    const countrySelect = document.getElementById('countryCodeSelect');
+    
+    // ملء الخيارات بشكل ديناميكي مع العلم ورمز الدولة
+    countriesData.forEach(country => {
+        const option = document.createElement('option');
+        option.value = country.code;
+        option.textContent = `${country.flag}  ${country.name}  (${country.code})`;
+        option.dataset.code = country.code;
+        countrySelect.appendChild(option);
+    });
+    
+    // تحديد القيمة الافتراضية (مثلاً الولايات المتحدة او حسب الزائر - لكن اختيار أول عنصر)
+    if(countriesData.length) {
+        // يمكن تعيين امريكا او السعودية كافتراضي, نختار الإمارات او السعودية لخدمة المستخدم العربي
+        const defaultCountry = countriesData.find(c => c.name === "السعودية") || countriesData.find(c => c.code === "+1") || countriesData[0];
+        if(defaultCountry) countrySelect.value = defaultCountry.code;
+    }
+    
+    // الويب هوك endpoint
+    const WEBHOOK_URL = "https://amamraalaeddinea.app.n8n.cloud/webhook-test/4fe15a31-6365-4b96-a3d5-3b02bbe3d31a";
+    
+    const form = document.getElementById('appointmentForm');
+    const firstNameInput = document.getElementById('firstName');
+    const lastNameInput = document.getElementById('lastName');
+    const phoneNumberInput = document.getElementById('phoneNumber');
+    const submitBtn = document.getElementById('submitBtn');
+    const messageDiv = document.getElementById('formMessage');
+    
+    // دالة إظهار الرسائل
+    function showMessage(text, isError = false) {
+        messageDiv.style.display = 'block';
+        messageDiv.innerHTML = isError ? `<i class="fas fa-exclamation-triangle"></i> ${text}` : `<i class="fas fa-check-circle"></i> ${text}`;
+        messageDiv.className = `loading-state ${isError ? 'error-message' : 'success-message'}`;
+        setTimeout(() => {
+            if(messageDiv.style.display === 'block') {
+                messageDiv.style.opacity = '0';
+                setTimeout(() => { messageDiv.style.display = 'none'; messageDiv.style.opacity = '1';}, 400);
+            }
+        }, 5000);
+    }
+    
+    async function sendToWebhook(data) {
+        try {
+            const response = await fetch(WEBHOOK_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+            if (response.ok) {
+                showMessage(`✅ تم إرسال طلب الحجز بنجاح! سيتواصل معكم فريق العيادة قريباً.`, false);
+                form.reset();
+                phoneNumberInput.value = '';
+                // اعادة تعيين الخيار الأولي بعد reset
+                if(countriesData.find(c => c.name === "السعودية")) countrySelect.value = "+966";
+                else if(countriesData[0]) countrySelect.value = countriesData[0].code;
+            } else {
+                throw new Error(`استجابة الخادم: ${response.status}`);
+            }
+        } catch (err) {
+            console.error(err);
+            showMessage(`⚠️ عذراً، حدث خطأ في الإرسال. يرجى المحاولة مرة أخرى أو الاتصال بنا.`, true);
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = `<i class="fas fa-calendar-check"></i> بحث عن موعد`;
+        }
+    }
+    
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        // تحقق من صحة الحقول
+        const firstName = firstNameInput.value.trim();
+        const lastName = lastNameInput.value.trim();
+        const rawPhone = phoneNumberInput.value.trim();
+        const selectedCode = countrySelect.value;
+        
+        if(firstName === "") {
+            showMessage("يرجى إدخال الاسم الأول", true);
+            firstNameInput.focus();
+            return;
+        }
+        if(lastName === "") {
+            showMessage("يرجى إدخال الاسم الثاني (اسم العائلة)", true);
+            lastNameInput.focus();
+            return;
+        }
+        if(rawPhone === "") {
+            showMessage("يرجى إدخال رقم الهاتف", true);
+            phoneNumberInput.focus();
+            return;
+        }
+        // تنظيف الرقم من مسافات
+        const cleanedPhone = rawPhone.replace(/\s/g, '');
+        const fullPhoneNumber = `${selectedCode}${cleanedPhone}`;
+        
+        // تعطيل الزر أثناء الإرسال
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = `<i class="fas fa-spinner fa-pulse"></i> جاري إرسال الطلب...`;
+        messageDiv.style.display = 'none';
+        
+        const payload = {
+            firstName: firstName,
+            lastName: lastName,
+            countryCode: selectedCode,
+            phoneNumber: cleanedPhone,
+            fullPhone: fullPhoneNumber,
+            timestamp: new Date().toISOString(),
+            source: "عيادة سما للأسنان - حجز ويب"
+        };
+        
+        await sendToWebhook(payload);
+    });
+</script>
+</body>
+</html>
